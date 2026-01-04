@@ -1,0 +1,56 @@
+# ESG Analysis Configuration
+
+# Data Settings
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  train_split: 0.8
+  validation_split: 0.1
+  test_split: 0.1
+
+# Model Settings
+lstm:
+  input_size: 10
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+  sequence_length: 30
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  
+llm:
+  model_name: "gpt-3.5-turbo"
+  max_tokens: 2000
+  temperature: 0.3
+  
+# ESG Categories
+esg_categories:
+  environmental:
+    - carbon_emissions
+    - energy_consumption
+    - water_usage
+    - waste_management
+  social:
+    - employee_satisfaction
+    - diversity_inclusion
+    - community_impact
+    - labor_practices
+  governance:
+    - board_diversity
+    - executive_compensation
+    - shareholder_rights
+    - business_ethics
+
+# Evaluation Metrics
+metrics:
+  - mse
+  - rmse
+  - mae
+  - r2_score
+  
+# Output Settings
+output:
+  models_path: "models"
+  reports_path: "outputs/reports"
+  visualizations_path: "outputs/visualizations"

@@ -1,0 +1,16 @@
+{
+  "company_name": "삼성전자",
+  "analyzed_at": "2026-01-03T16:10:49.928307",
+  "error": "Local model failed and no API key",
+  "environment": {
+    "score": 0
+  },
+  "social": {
+    "score": 0
+  },
+  "governance": {
+    "score": 0
+  },
+  "total_esg": 0,
+  "analysis": "Analysis failed. Use analyze_kogpt2.py instead."
+}
