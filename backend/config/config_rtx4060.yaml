@@ -1,0 +1,65 @@
+data:
+  raw_path: data/raw
+  processed_path: data/processed
+  split_strategy: time
+  split_ratios:
+  - 0.7
+  - 0.15
+  - 0.15
+lstm:
+  input_size: 10
+  hidden_size: 256
+  num_layers: 3
+  dropout: 0.2
+  sequence_length: 30
+  batch_size: 64
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  gradient_clip: 1.0
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  patience: 20
+llm:
+  use_api: true
+  model_name: gpt-3.5-turbo
+  max_tokens: 2000
+  temperature: 0.3
+  local_model_name: skt/kogpt2-base-v2
+esg_categories:
+  environmental:
+  - carbon_emissions
+  - energy_consumption
+  - water_usage
+  - waste_management
+  - renewable_energy_ratio
+  social:
+  - employee_satisfaction
+  - diversity_inclusion
+  - community_impact
+  - labor_practices
+  - customer_satisfaction
+  governance:
+  - board_diversity
+  - executive_compensation
+  - shareholder_rights
+  - business_ethics
+  - risk_management
+metrics:
+- mse
+- rmse
+- mae
+- r2_score
+- mape
+output:
+  models_path: models
+  reports_path: outputs/reports
+  visualizations_path: outputs/visualizations
+  save_best_only: true
+system:
+  gpu_id: 0
+  seed: 42
+  deterministic: true
+  benchmark: true
